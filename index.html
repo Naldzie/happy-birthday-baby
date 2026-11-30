@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#A7D8F0">
+  <meta name="description" content="A little blue love story, made as a birthday surprise. Seven chapters, one very loved girl.">
+  <title>Our Little Love Story · Happy Birthday 💙</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%235B9BD5' d='M16 28S4 20.4 4 11.7C4 6.9 7.5 4 11.2 4c2.5 0 4.2 1.2 4.8 2.6C16.6 5.2 18.3 4 20.8 4 24.5 4 28 6.9 28 11.7 28 20.4 16 28 16 28Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="1">
+
+  <!-- ============ LOADING ============ -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading your surprise">
+    <div class="loader__halo loader__halo--1"></div>
+    <div class="loader__halo loader__halo--2"></div>
+    <div class="loader__content">
+      <div class="loader__heart" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="presentation">
+          <path d="M32 56S6 40.5 6 22.5C6 12 13.4 6 21.3 6c4.9 0 8.5 2.4 10.7 5.5C34.2 8.4 37.8 6 42.7 6 50.6 6 58 12 58 22.5 58 40.5 32 56 32 56Z"/>
+        </svg>
+        <span></span>
+      </div>
+      <p class="loader__script">something special is waiting</p>
+      <p class="loader__sub">for the prettiest girl in my world</p>
+      <div class="loader__track" aria-hidden="true"><span id="loader-progress"></span></div>
+      <p class="loader__note">a tiny universe, made just for you</p>
+    </div>
+  </div>
+
+  <!-- ============ AMBIENT SKY ============ -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__wash ambient__wash--1"></div>
+    <div class="ambient__wash ambient__wash--2"></div>
+    <div class="ambient__wash ambient__wash--3"></div>
+    <div class="cloud cloud--1"></div>
+    <div class="cloud cloud--2"></div>
+    <div class="cloud cloud--3"></div>
+    <div class="ambient__stars" id="ambient-stars"></div>
+    <div class="ambient__hearts" id="ambient-hearts"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#page-1" data-goto="1" aria-label="Go back to the beginning of our story">
+      <span class="brand__heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21S2.5 15.2 2.5 8.8C2.5 5.3 5.1 3 8 3c1.8 0 3.1.9 4 2.1C13 3.9 14.3 3 16.1 3c2.9 0 5.5 2.3 5.5 5.8C21.5 15.2 12 21 12 21Z"/></svg>
+      </span>
+      <span class="brand__text">our little <em>love story</em></span>
+    </a>
+
+    <nav class="story-progress" aria-label="Story progress">
+      <div class="story-progress__rail" id="progress-rail"></div>
+      <span class="story-progress__count" id="progress-count" aria-hidden="true">01 <small>/ 08</small></span>
+    </nav>
+
+    <button class="music-btn" id="music-btn" type="button" aria-label="Play background music" title="Play background music">
+      <span class="music-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <svg class="music-btn__mute" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="app">
+
+    <!-- ============================================================
+         CHAPTER 1 · WHO FELL IN LOVE FIRST?
+    ============================================================ -->
+    <section class="page page--intro" id="page-1" data-page="1" data-label="First love" data-theme="day" aria-labelledby="intro-title">
+      <div class="page__inner">
+        <div class="intro-card">
+          <p class="eyebrow"><span>chapter one</span><i></i></p>
+          <h1 class="intro-title" id="intro-title">Who fell in love <em>first?</em> <span class="inline-emoji">💗</span></h1>
+          <p class="intro-lede">There is only one right answer, my love. Choose carefully.</p>
+
+          <div class="cat-scene">
+            <span class="cat-scene__glow" aria-hidden="true"></span>
+            <span class="cat-scene__orbit" aria-hidden="true"></span>
+            <img class="cat-scene__gif" src="assets/gifs/crying-cat.gif" alt="A cute cartoon cat crying with big teary eyes" width="287" height="250">
+            <span class="cat-scene__bubble" id="cat-bubble">please choose wisely…</span>
+          </div>
+
+          <div class="first-picker" id="first-picker">
+            <button class="pick-btn pick-btn--me" id="me-btn" type="button">ME</button>
+            <button class="pick-btn pick-btn--you" id="you-btn" type="button">YOU</button>
+          </div>
+
+          <p class="choice-message" id="choice-message" role="status" aria-live="polite">Go on… make my heart race a little.</p>
+
+          <div class="intro-success" id="intro-success" hidden>
+            <p class="intro-success__script">Correct! You know me so well! <span aria-hidden="true">❤️</span></p>
+            <p class="intro-success__copy">I fell first, I fell hard, and I would fall for you all over again.</p>
+            <button class="btn btn--primary js-next" type="button" data-next="2">Continue our story <span class="btn__arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+      <span class="floating-word floating-word--one" aria-hidden="true">love</span>
+      <span class="floating-word floating-word--two" aria-hidden="true">always</span>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 2 · DO YOU KNOW WHAT DAY IT IS?
+    ============================================================ -->
+    <section class="page page--day" id="page-2" data-page="2" data-label="The day" data-theme="day" aria-labelledby="day-title">
+      <div class="page__inner">
+        <div class="day-layout">
+          <div class="calendar-wrap">
+            <div class="calendar" id="day-calendar" aria-hidden="true">
+              <div class="calendar__rings"><i></i><i></i><i></i></div>
+              <div class="calendar__head">
+                <span class="calendar__heart">♥</span>
+                <span class="calendar__month" id="calendar-month">a special day</span>
+                <span class="calendar__year" id="calendar-year"></span>
+              </div>
+              <div class="calendar__week">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+              </div>
+              <div class="calendar__days" id="calendar-days"></div>
+              <span class="calendar__mark" id="calendar-mark" aria-hidden="true">?</span>
+            </div>
+            <span class="calendar-wrap__spark calendar-wrap__spark--1" aria-hidden="true">✦</span>
+            <span class="calendar-wrap__spark calendar-wrap__spark--2" aria-hidden="true">✦</span>
+            <span class="calendar-wrap__spark calendar-wrap__spark--3" aria-hidden="true">✦</span>
+          </div>
+
+          <div class="day-copy">
+            <p class="eyebrow"><span>chapter two</span><i></i></p>
+            <h2 class="section-title" id="day-title">Do you know what day today is? <span class="inline-emoji">💙</span></h2>
+            <p class="day-prompt" id="day-prompt" role="status" aria-live="polite">Take a guess, birthday girl…</p>
+            <div class="day-actions" id="day-actions"></div>
+            <p class="day-meta" id="day-meta">No pressure. There is absolutely no wrong answer. (There is.)</p>
+
+            <div class="day-success" id="day-success" hidden>
+              <p class="day-success__script">That's right!</p>
+              <h3>Today is <em>YOUR</em> special day!</h3>
+              <p>And I am so incredibly lucky that I get to celebrate it with you. 🎂</p>
+              <button class="btn btn--primary js-next" type="button" data-next="3">Test how well you know us <span class="btn__arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 3 · LOVE QUIZ
+    ============================================================ -->
+    <section class="page page--quiz" id="page-3" data-page="3" data-label="Our quiz" data-theme="day" aria-labelledby="quiz-title">
+      <div class="page__inner">
+        <div class="quiz-card glass">
+          <div class="quiz-head">
+            <p class="eyebrow"><span>chapter three</span><i></i></p>
+            <h2 class="section-title" id="quiz-title">How Well Do You Know Us? <span class="inline-emoji">💕</span></h2>
+            <p class="quiz-subtitle">Let's see how much you remember about our little love story!</p>
+          </div>
+
+          <div class="quiz-stage" id="quiz-stage">
+            <div class="quiz-meta">
+              <span id="quiz-counter">Question 1 of 7</span>
+              <span class="quiz-score" id="quiz-score"><span aria-hidden="true">♥</span> 0 points</span>
+            </div>
+            <div class="progressbar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="quiz-progressbar">
+              <span id="quiz-progress"></span>
+            </div>
+
+            <div class="quiz-question-wrap">
+              <h3 class="quiz-question" id="quiz-question"></h3>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></div>
+              <div class="quiz-actions">
+                <span class="quiz-points-note" id="quiz-points-note">Choose the answer your heart remembers.</span>
+                <button class="btn btn--primary" type="button" id="quiz-next" hidden>Next question <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <div class="quiz-result__orb" aria-hidden="true"><span id="quiz-result-heart">♥</span></div>
+            <p class="quiz-result__eyebrow">our little score</p>
+            <p class="quiz-result__score"><strong id="quiz-final-score">0</strong><span>/ 7</span></p>
+            <p class="quiz-result__rank" id="quiz-rank"></p>
+            <p class="quiz-result__message">No matter what your score is, you're still my favorite person in the whole world. ❤️</p>
+            <div class="quiz-result__actions">
+              <button class="btn btn--soft" type="button" id="quiz-restart">Play again ↺</button>
+              <button class="btn btn--primary js-next" type="button" data-next="4">Continue to your cake <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 4 · BIRTHDAY CAKE
+    ============================================================ -->
+    <section class="page page--cake" id="page-4" data-page="4" data-label="The cake" data-theme="day" aria-labelledby="cake-title">
+      <div class="page__inner page__inner--narrow">
+        <div class="cake-head">
+          <p class="eyebrow"><span>chapter four</span><i></i></p>
+          <h2 class="cake-title" id="cake-title">HAPPY BIRTHDAY,<br><em>MY LOVE!</em> <span class="inline-emoji">🎂</span></h2>
+          <p class="cake-sub">Make a wish, baby! <span aria-hidden="true">✨</span></p>
+        </div>
+
+        <div class="cake-stage" id="cake-stage">
+          <span class="cake-stage__glow" aria-hidden="true"></span>
+          <span class="cake-sparkle cake-sparkle--1" aria-hidden="true">✦</span>
+          <span class="cake-sparkle cake-sparkle--2" aria-hidden="true">✦</span>
+          <span class="cake-sparkle cake-sparkle--3" aria-hidden="true">✦</span>
+          <span class="cake-sparkle cake-sparkle--4" aria-hidden="true">✦</span>
+          <span class="cake-sparkle cake-sparkle--5" aria-hidden="true">✦</span>
+          <span class="cake-sparkle cake-sparkle--6" aria-hidden="true">✦</span>
+
+          <div class="cake" id="cake" role="img" aria-label="A three-tiered blue and white birthday cake with five lit candles">
+            <div class="cake__candles" aria-hidden="true">
+              <span class="candle" style="--i:0"><span class="flame"><i></i></span><span class="smoke"></span></span>
+              <span class="candle" style="--i:1"><span class="flame"><i></i></span><span class="smoke"></span></span>
+              <span class="candle candle--tall" style="--i:2"><span class="flame"><i></i></span><span class="smoke"></span></span>
+              <span class="candle" style="--i:3"><span class="flame"><i></i></span><span class="smoke"></span></span>
+              <span class="candle" style="--i:4"><span class="flame"><i></i></span><span class="smoke"></span></span>
+            </div>
+
+            <div class="cake__tier cake__tier--top">
+              <span class="cake__frosting"></span>
+              <span class="cake__pearls"></span>
+              <span class="cake__sprinkles"></span>
+            </div>
+            <div class="cake__tier cake__tier--middle">
+              <span class="cake__frosting"></span>
+              <span class="cake__pearls"></span>
+              <span class="cake__sprinkles"></span>
+            </div>
+            <div class="cake__tier cake__tier--bottom">
+              <span class="cake__frosting"></span>
+              <span class="cake__pearls"></span>
+              <span class="cake__sprinkles"></span>
+            </div>
+            <div class="cake__plate"></div>
+            <div class="cake__shadow"></div>
+          </div>
+        </div>
+
+        <div class="cake-actions">
+          <button class="btn btn--primary btn--glow" type="button" id="blow-btn">BLOW THE CANDLES <span aria-hidden="true">🌬️</span></button>
+          <button class="btn btn--soft" type="button" id="cake-replay" hidden>Replay the magic ↺</button>
+        </div>
+        <p class="cake-hint" id="cake-hint">Close your eyes, make a wish, then blow…</p>
+
+        <div class="birthday-note" id="birthday-note" hidden>
+          <span class="birthday-note__seal" aria-hidden="true">♥</span>
+          <p class="birthday-note__script">Happy birthday, my love.</p>
+          <p class="birthday-note__copy">I hope every candle you blow out carries a wish straight to your heart. You deserve every beautiful thing this world has to offer — and I'll be right here, cheering the loudest.</p>
+          <div class="birthday-note__actions">
+            <button class="btn btn--soft" type="button" id="cake-music">Play your birthday song 🎵</button>
+            <button class="btn btn--primary js-next" type="button" data-next="5">There's one more gift… <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 5 · FLOWER GIFT
+    ============================================================ -->
+    <section class="page page--flower" id="page-5" data-page="5" data-label="The flower" data-theme="night" aria-labelledby="flower-title">
+      <div class="page__inner">
+        <div class="flower-copy">
+          <p class="eyebrow eyebrow--light"><span>chapter five</span><i></i></p>
+          <h2 class="section-title section-title--light" id="flower-title">A flower for the <em>prettiest girl</em> in my world. <span class="inline-emoji">🌸</span></h2>
+          <p class="flower-quote">A little flower for the prettiest girl in my world. It blooms the way my heart does whenever you walk into the room.</p>
+        </div>
+
+        <div class="flower-stage" id="flower-stage">
+          <div class="flower-stage__moon" aria-hidden="true"></div>
+          <div class="flower-stage__stars" id="flower-stars" aria-hidden="true"></div>
+          <div class="flower-stage__mist" aria-hidden="true"></div>
+          <div class="flower-garden" id="flower-garden" aria-hidden="true"></div>
+          <div class="flower-pollen" id="flower-pollen" aria-hidden="true"></div>
+          <div class="flower-stage__vignette" aria-hidden="true"></div>
+        </div>
+
+        <div class="flower-actions">
+          <button class="btn btn--flower" type="button" id="flower-accept">ACCEPT MY FLOWER 💙</button>
+          <p class="flower-tap-note">tap the button, and watch it bloom for you</p>
+        </div>
+
+        <div class="flower-message" id="flower-message" hidden>
+          <p class="flower-message__script">For you, always.</p>
+          <p>If I could, I'd hand you a garden every morning. Until then, this little flower will have to say what I feel: you make my whole world bloom. 💙</p>
+          <button class="btn btn--primary js-next" type="button" data-next="6">I have one more thing to show you <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 6 · VIDEO
+    ============================================================ -->
+    <section class="page page--video" id="page-6" data-page="6" data-label="The video" data-theme="day" aria-labelledby="video-title">
+      <div class="page__inner page__inner--narrow">
+        <div class="video-head">
+          <p class="eyebrow"><span>chapter six</span><i></i></p>
+          <h2 class="section-title" id="video-title">A Little Moment <em>Just for You</em></h2>
+          <p class="video-sub">Because every moment with you is worth remembering.</p>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame" id="video-frame">
+            <video id="portrait-video" playsinline preload="metadata" poster="assets/images/video-poster.jpg" aria-label="A little birthday video made for you">
+              <source src="assets/videos/birthday-portrait.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+            <button class="video-bigplay" id="video-bigplay" type="button" aria-label="Play video">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+              <span>play</span>
+            </button>
+            <div class="video-fallback" id="video-fallback" hidden>
+              <span aria-hidden="true">🎞️</span>
+              <p>Your video will appear here.</p>
+              <small>Place <code>birthday-portrait.mp4</code> inside <code>assets/videos/</code>.</small>
+            </div>
+            <div class="video-pause-flash" id="video-pause-flash" aria-hidden="true">❚❚</div>
+          </div>
+
+          <div class="video-controls">
+            <button class="video-control" id="video-toggle" type="button" aria-label="Play video" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5Z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              <span>Play</span>
+            </button>
+            <button class="video-control video-control--icon" id="video-replay" type="button" aria-label="Replay video" title="Replay">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.7 5H3l3.5-4L10 10H7.6A5 5 0 1 0 12 7V5Z"/></svg>
+            </button>
+            <div class="video-timeline" id="video-timeline" role="slider" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <span id="video-bar"></span>
+            </div>
+            <span class="video-time" id="video-time">0:00 / 0:00</span>
+            <button class="video-control video-control--icon" id="video-sound" type="button" aria-label="Turn video sound on" title="Sound off">
+              <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg>
+              <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="waves" d="M16 8.5c1.4 1 2.2 2.2 2.2 3.5S17.4 14.5 16 15.5M18.6 6c1.8 1.5 2.9 3.4 2.9 6s-1.1 4.5-2.9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="video-caption">Press play. This one is just for you. <span aria-hidden="true">💙</span></p>
+        <div class="video-next">
+          <button class="btn btn--primary js-next" type="button" data-next="7">Our 15 little memories <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 7 · 15 MEMORIES
+    ============================================================ -->
+    <section class="page page--gallery" id="page-7" data-page="7" data-label="15 memories" data-theme="day" aria-labelledby="gallery-title">
+      <div class="page__inner">
+        <div class="gallery-head">
+          <p class="eyebrow"><span>chapter seven</span><i></i></p>
+          <h2 class="section-title" id="gallery-title">15 Little Pieces of My Happiness <span class="inline-emoji">💙</span></h2>
+          <p class="gallery-sub">Every picture holds a memory, and every memory reminds me how lucky I am to have you.</p>
+          <span class="gallery-scribble" aria-hidden="true">a scrapbook of us</span>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid" aria-label="Our fifteen memories"></div>
+
+        <div class="gallery-footer">
+          <p class="gallery-footer__script">and a thousand more to come…</p>
+          <button class="btn btn--primary js-next" type="button" data-next="8">One last thing, my love <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 8 · FINAL SURPRISE
+    ============================================================ -->
+    <section class="page page--final" id="page-8" data-page="8" data-label="One last thing" data-theme="night" aria-labelledby="final-title">
+      <div class="page__inner page__inner--narrow">
+        <div class="final-head">
+          <p class="eyebrow eyebrow--light"><span>the last little surprise</span><i></i></p>
+          <h2 class="final-intro" id="final-title">Before you go, there's one last thing I want you to know…</h2>
+        </div>
+
+        <div class="letter" id="final-letter">
+          <span class="letter__corner letter__corner--tl" aria-hidden="true">✦</span>
+          <span class="letter__corner letter__corner--br" aria-hidden="true">✦</span>
+          <div class="letter__seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21S2.5 15.2 2.5 8.8C2.5 5.3 5.1 3 8 3c1.8 0 3.1.9 4 2.1C13 3.9 14.3 3 16.1 3c2.9 0 5.5 2.3 5.5 5.8C21.5 15.2 12 21 12 21Z"/></svg>
+          </div>
+          <div class="letter__body" id="typewriter" aria-live="polite"></div>
+          <div class="letter__signature" id="letter-signature" aria-hidden="true">always yours <span>♥</span></div>
+        </div>
+
+        <button class="skip-type" id="skip-type" type="button">Skip the wait <span aria-hidden="true">→</span></button>
+
+        <div class="final-love" id="final-love" hidden>
+          <p class="final-love__small">in case you ever forget…</p>
+          <div class="final-love__words" aria-label="I love you">
+            <span>I</span><span class="final-love__heart" aria-hidden="true">♥</span><span>YOU</span>
+          </div>
+          <p class="final-love__script">today, tomorrow, always.</p>
+          <div class="final-love__actions">
+            <button class="btn btn--primary" type="button" id="replay-story">Replay from the beginning ↺</button>
+            <button class="btn btn--soft btn--soft-light" type="button" id="final-confetti">One more celebration 🎉</button>
+          </div>
+        </div>
+
+        <p class="final-footnote">made with all my heart, for all of yours.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close gallery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" id="lightbox-prev" aria-label="Previous memory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <figure class="lightbox__figure">
+        <div class="lightbox__img-wrap">
+          <span class="lightbox__tape lightbox__tape--left" aria-hidden="true"></span>
+          <span class="lightbox__tape lightbox__tape--right" aria-hidden="true"></span>
+          <img id="lightbox-img" src="" alt="">
+          <span class="lightbox__loading" id="lightbox-loading" aria-hidden="true"></span>
+        </div>
+        <figcaption class="lightbox__caption">
+          <span class="lightbox__count" id="lightbox-count">01 / 15</span>
+          <p id="lightbox-caption"></p>
+        </figcaption>
+      </figure>
+
+      <button class="lightbox__nav lightbox__nav--next" type="button" id="lightbox-next" aria-label="Next memory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <p class="lightbox__hint">use ← → or swipe · esc to close</p>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ AUDIO ============ -->
+  <audio id="bg-music" src="assets/audio/birthday-music.mp3" loop preload="auto"></audio>
+  <audio id="click-sound" src="assets/audio/click-sound.mp3" preload="auto"></audio>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/story.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/cake.js" defer></script>
+  <script src="js/flower.js" defer></script>
+  <script src="js/video.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/final.js" defer></script>
+</body>
+</html>

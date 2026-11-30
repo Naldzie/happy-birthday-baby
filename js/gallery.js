@@ -28,6 +28,11 @@
     { file: "photo-15.jpg", message: "And after all this time, I still choose you. Always. 💙" },
   ];
 
+  /* Bump this when you replace the photo files so browsers fetch the new
+     versions instead of a cached copy of the old ones. */
+  const PHOTO_VERSION = "2";
+  const photoSrc = (file) => `assets/images/${file}?v=${PHOTO_VERSION}`;
+
   const grid = B.$("#gallery-grid");
   if (!grid) return;
 
@@ -43,7 +48,7 @@
     card.innerHTML = `
       <span class="polaroid__tape" aria-hidden="true"></span>
       <span class="polaroid__photo">
-        <img src="assets/images/${photo.file}" alt="One of our memories, number ${number}: ${photo.message}" loading="lazy" decoding="async">
+        <img src="${photoSrc(photo.file)}" alt="One of our memories, number ${number}: ${photo.message}" loading="lazy" decoding="async">
       </span>
       <span class="polaroid__caption">memory no. ${number} <span aria-hidden="true">♥</span></span>
       <span class="polaroid__sticker" aria-hidden="true">♥</span>
@@ -91,7 +96,7 @@
   function preload(index) {
     const wrapped = (index + PHOTOS.length) % PHOTOS.length;
     const image = new Image();
-    image.src = `assets/images/${PHOTOS[wrapped].file}`;
+    image.src = photoSrc(PHOTOS[wrapped].file);
   }
 
   function showPhoto(index) {
@@ -101,7 +106,7 @@
     lightboxImg.classList.add("is-loading");
     if (loading) loading.classList.add("is-visible");
     lightboxImg.alt = `Memory ${currentIndex + 1}: ${photo.message}`;
-    lightboxImg.src = `assets/images/${photo.file}`;
+    lightboxImg.src = photoSrc(photo.file);
     lightboxCaption.textContent = photo.message;
     lightboxCount.textContent = `${number} / ${PHOTOS.length}`;
     if (lightboxImg.complete) {

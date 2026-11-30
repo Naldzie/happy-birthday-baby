@@ -55,8 +55,9 @@ assets/images/photo-15.jpg
 - Any JPG works; square or portrait crops look best in the polaroids.
 - To use different names or formats, edit the `PHOTOS` array at the top of `js/gallery.js`.
 - The messages shown under each polaroid are in that same array.
+- Photos appear in numeric order (`photo-01` first). Reorder the files or the `PHOTOS` array to change the sequence.
 
-> The current images are generated blue abstract placeholders. The tiny text "replace with your favorite photo" is intentional so you remember to swap them.
+> The current images are your own 15 photos, resized for the web with location/EXIF metadata removed. If you swap them again, bump `PHOTO_VERSION` in `js/gallery.js` so returning visitors get the new files instead of cached copies.
 
 ### 2. The portrait video
 
@@ -210,7 +211,7 @@ Because there is no build step, you can drag the whole folder into any static ho
 - **Vercel / Cloudflare Pages** — choose a static project and upload the folder.
 - **Any web host** — upload the files as-is.
 
-Before publishing, replace the placeholder photos and double-check that you have permission to use every image, GIF, song and font you include.
+Before publishing, double-check that you have permission to use every image, GIF, song and font you include.
 
 ---
 
@@ -237,7 +238,7 @@ The three font families are bundled locally. If you remove `css/fonts.css` or th
 
 - Flower concept inspired by the layered CSS flower in [septiandwica/kado](https://github.com/septiandwica/kado), rebuilt from scratch in a blue palette.
 - Fonts: **Great Vibes**, **Playfair Display** and **Quicksand** from Google Fonts, licensed under the SIL Open Font License. License texts are included in `assets/fonts/`.
-- The generated placeholder music, click sound and photo images were created locally for this project. The birthday portrait video was supplied separately and re-encoded locally for browser compatibility.
+- The background music and click sound were generated locally for this project. The gallery photos and birthday portrait video were supplied separately; photos were re-encoded and stripped of metadata for the web.
 - The crying-cat GIF is a placeholder; verify licensing before public use.
 
 Made with all my heart, for all of yours. 💙

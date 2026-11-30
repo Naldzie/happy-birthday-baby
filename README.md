@@ -205,7 +205,7 @@ localStorage.removeItem("bday-muted");
 
 Because there is no build step, you can drag the whole folder into any static host:
 
-- **GitHub Pages** — commit the folder to a repository, then enable Pages.
+- **GitHub Pages** — in the repository, open **Settings → Pages**, set **Source** to *Deploy from a branch*, choose **main** and **/ (root)**, then save. The site goes live at `https://<your-username>.github.io/<repository>/`.
 - **Netlify Drop** — drag the folder onto <https://app.netlify.com/drop>.
 - **Vercel / Cloudflare Pages** — choose a static project and upload the folder.
 - **Any web host** — upload the files as-is.
